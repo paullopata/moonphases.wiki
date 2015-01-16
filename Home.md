@@ -2,7 +2,7 @@ Notes from Paul to begin - this page looks like crap but I'm more interested in 
 
 Adding pseudo code to get sunrise and sunset.  Input is local date, local longitude, local latitude.  No error checking built in (all these things might fall  out of scope).  
 
-These calculations come from <\it Practical Astronomy with your Calculator or Spreadsheet> by Duffet-Smith and Zwart (4th ed)
+These calculations come from *Practical Astronomy with your Calculator or Spreadsheet* by Duffet-Smith and Zwart (4th ed)
 
 Routine (p. 112):   
 1. Calculate Sun's position at midday with output equatorial coordinates \alpha_{dot} and \delta_{dot} (Note that in this coordinate system the sun is at \beta_{dot}=0.  The \alpha_{\dot} is referred to as right ascension and \delta_{dot} is referred to as declination.)     
@@ -21,12 +21,17 @@ Subroutine 1 (determine \alpha_{dot}, \delta_{dot} )
 1.4 Find M_{dot} = N + \epsilon_g - \bar \omega_g (here the values of \epsilon_g = 279.557208 degrees and \bar \omega_g = 283.112438 degrees are found in Table 7 of our reference and are valid at and near our "epoch" date of 0.0 January 2010.)  
 1.5 Find E_c = ( 360 / \pi ) * e \sin M_\{dot} (where \pi is 3.1415927 and e = 0.016705 refers to the eccentricity of the sun's orbit on 0.0 January 2010 and is from Table 7 of the reference. Note that the reference gives formulas on page 103 for calculating \epsilon_g, \bar \omega_g, and e on a given date - this will increase the accuracy of the calculation but we don't need it now.)  
 1.6 Find \lambda_{dot} = N + E_c + \epsilon_g.  If the result is more than 360 degrees then subtract 360.  This gives the sun's geocentric ecliptic longitude.  (Whatever that means.)  
-1.7 Calculate right ascension \alpha_{dot} and declination \delta_{dot} (using \beta_{dot) = 0)     
+1.7 Calculate right ascension \alpha_{dot} and declination \delta_{dot} (using \beta_{dot) = 0) (this little 1.7 subroutine can be found on p.53)     
 1.7.1  \delta_{dot} =\arcsin{ \sin{\epsilon_g} * \sin{\lambda_{dot} } }  
 1.7.2  y = \sin{\lambda_{dot}} * \cos{\epsilon_g}  
 1.7.3  x = \cos{\lambda_{dot}}  
- 
+1.7.4  \alpha' = \arctan{ y / x}
+1.7.5  \alpha_{dot} = \alpha' corrected to lie in correct quadrant where y/x would lie (due to ambiguity of the arctan function)
+1.7.6 Convert \alpha_{dot} to hours and minutes and seconds from hours and decimal hours (p. 15 for algorithm)
+1.7.7 Convert \delta_{dot} to degrees and minutes and seconds from degrees and decimal degrees (p.39 for algorithm) [NOTE: I think 1.7.6 and 1.7.7 aren't necessary since next subroutine uses the other format for their values.]
 
+SubRoutine 2 (start on p. 69)
+<UNFINISHED>
 
 
 Table 1: Ordinary Year   
