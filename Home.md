@@ -13,4 +13,40 @@ Define: Longitude  (between 0 and 1/2 * \Pi radians)
 Define: Local date (note that this may be different from date at Greenwich England) 
 
 Subroutine 1 (determine \alpha_{dot}, \delta_{dot} )
-1.1 Find number of days since January 0.0 at the beginning of the year (January 0.0 means at midnight between 30 December and 31 December the previous year!).  Do this by using a lookup table with months and number of days to the beginning of the month.  
+1.0 Convert local date into Greenwich date
+1.1 Find number of days since January 0.0 at the beginning of the year (January 0.0 means at midnight between 30 December and 31 December the previous year!).  Do this by using a lookup table with months and number of days to the beginning of the month, after determining leap/ordinary year (divisible by 4, unless divisible by 100 and-not 400).  
+1.2 Add 65 days for every year since 2010 plus 1 extra day for every leap year.  The result is D.  (Note that D can be negative for years earlier than 2010.  For some reason a sun coordinate at January 0.0 2010 is being used a reference point?  This calculation will get less accurate away from this point -  and it's pretty rough anyway.)  Result is D
+1.3 Calculate N = 360*D / 365.242191.  Subtract (or add) multiples of 360 until N lies in the range 0 to 360.
+1.4 Find M_{dot} = N + \epsilon_g - \bar \omega_g (here the values of \epsilon_g = 279.557208 degrees and \bar \omega_g = 283.112438 degrees are found in Table 7 of our reference and are valid at and near our "epoch" date of 0.0 January 2010.)
+1.5 Find E_c = ( 360 / \pi ) * e \sin M_\{dot} (where \pi is 3.1415927 and e = 0.016705 refers to the eccentricity of the sun's orbit on 0.0 January 2010 and is from Table 7 of the reference. Note that the reference gives formulas on page 103 for calculating \epsilon_g, \bar \omega_g, and e on a given date - this will increase the accuracy of the calculation but we don't need it now.)
+1.6 Find \lambda_{dot} = N + E_c + \epsilon_g.  If the result is more than 360 degrees then subtract 360.  This gives the sun's geocentric ecliptic longitude.  (Whatever that means.)
+1.7 Calculate right ascension and declination (using \beta_{dot) = 0)   
+ 
+
+Table 1: Ordinary Year
+Jan 0
+Feb 31
+Mar 59
+Apr 90
+May 120
+Jun 151
+Jul 181
+Aug 212
+Sep 243
+Oct 273
+Nov 304
+Dec 334
+
+Table 2: Leap Year
+Jan 0
+Feb 31
+Mar 59+1
+Apr 90+1
+May 120+1
+Jun 151+1
+Jul 181+1
+Aug 212+1
+Sep 243+1
+Oct 273+1
+Nov 304+1
+Dec 334+1
