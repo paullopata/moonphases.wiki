@@ -1,52 +1,58 @@
-Notes from Paul to begin:
+Notes from Paul to begin - this page looks like crap but I'm more interested in getting my thoughts down tonight and clean up later:
+
 Adding pseudo code to get sunrise and sunset.  Input is local date, local longitude, local latitude.  No error checking built in (all these things might fall  out of scope).  
 
 These calculations come from <\it Practical Astronomy with your Calculator or Spreadsheet> by Duffet-Smith and Zwart (4th ed)
 
-Routine (p. 112): 
-1. Calculate Sun's position at midday with output equatorial coordinates \alpha_{dot} and \delta_{dot} (Note that in this coordinate system the sun is at \beta_{dot}=0.  The \alpha_{\dot} is referred to as right ascension and \delta_{dot} is referred to as declination.)   
-2. Calculate the corresponding rising and setting times in Universal Time (at Greenwich, England and at the date of Greenwich).  Output UniversalTime_{rising} and UniversalTime_{setting}
-3. Convert universal time to local civil time with outputs LocalCivilTime_{rise} and LocalCivilTime_{set}
+Routine (p. 112):   
+1. Calculate Sun's position at midday with output equatorial coordinates \alpha_{dot} and \delta_{dot} (Note that in this coordinate system the sun is at \beta_{dot}=0.  The \alpha_{\dot} is referred to as right ascension and \delta_{dot} is referred to as declination.)     
+2. Calculate the corresponding rising and setting times in Universal Time (at Greenwich, England and at the date of Greenwich).  Output UniversalTime_{rising} and UniversalTime_{setting}  
+3. Convert universal time to local civil time with outputs LocalCivilTime_{rise} and LocalCivilTime_{set}  
 
-Define: Lattitude (between 0 and 2\Pi radians)
-Define: Longitude  (between 0 and 1/2 * \Pi radians)
-Define: Local date (note that this may be different from date at Greenwich England) 
+Define: Lattitude (between 0 and 2\Pi radians)  
+Define: Longitude  (between 0 and 1/2 * \Pi radians)  
+Define: Local date (note that this may be different from date at Greenwich England)   
 
-Subroutine 1 (determine \alpha_{dot}, \delta_{dot} )
-1.0 Convert local date into Greenwich date
-1.1 Find number of days since January 0.0 at the beginning of the year (January 0.0 means at midnight between 30 December and 31 December the previous year!).  Do this by using a lookup table with months and number of days to the beginning of the month, after determining leap/ordinary year (divisible by 4, unless divisible by 100 and-not 400).  
-1.2 Add 65 days for every year since 2010 plus 1 extra day for every leap year.  The result is D.  (Note that D can be negative for years earlier than 2010.  For some reason a sun coordinate at January 0.0 2010 is being used a reference point?  This calculation will get less accurate away from this point -  and it's pretty rough anyway.)  Result is D
-1.3 Calculate N = 360*D / 365.242191.  Subtract (or add) multiples of 360 until N lies in the range 0 to 360.
-1.4 Find M_{dot} = N + \epsilon_g - \bar \omega_g (here the values of \epsilon_g = 279.557208 degrees and \bar \omega_g = 283.112438 degrees are found in Table 7 of our reference and are valid at and near our "epoch" date of 0.0 January 2010.)
-1.5 Find E_c = ( 360 / \pi ) * e \sin M_\{dot} (where \pi is 3.1415927 and e = 0.016705 refers to the eccentricity of the sun's orbit on 0.0 January 2010 and is from Table 7 of the reference. Note that the reference gives formulas on page 103 for calculating \epsilon_g, \bar \omega_g, and e on a given date - this will increase the accuracy of the calculation but we don't need it now.)
-1.6 Find \lambda_{dot} = N + E_c + \epsilon_g.  If the result is more than 360 degrees then subtract 360.  This gives the sun's geocentric ecliptic longitude.  (Whatever that means.)
-1.7 Calculate right ascension and declination (using \beta_{dot) = 0)   
+Subroutine 1 (determine \alpha_{dot}, \delta_{dot} )  
+1.0 Convert local date into Greenwich date  
+1.1 Find number of days since January 0.0 at the beginning of the year (January 0.0 means at midnight between 30 December and 31 December the previous year!).  Do this by using a lookup table with months and number of days to the beginning of the month, after determining leap/ordinary year (divisible by 4, unless divisible by 100 and-not 400).    
+1.2 Add 65 days for every year since 2010 plus 1 extra day for every leap year.  The result is D.  (Note that D can be negative for years earlier than 2010.  For some reason a sun coordinate at January 0.0 2010 is being used a reference point?  This calculation will get less accurate away from this point -  and it's pretty rough anyway.)  Result is D  
+1.3 Calculate N = 360*D / 365.242191.  Subtract (or add) multiples of 360 until N lies in the range 0 to 360.  
+1.4 Find M_{dot} = N + \epsilon_g - \bar \omega_g (here the values of \epsilon_g = 279.557208 degrees and \bar \omega_g = 283.112438 degrees are found in Table 7 of our reference and are valid at and near our "epoch" date of 0.0 January 2010.)  
+1.5 Find E_c = ( 360 / \pi ) * e \sin M_\{dot} (where \pi is 3.1415927 and e = 0.016705 refers to the eccentricity of the sun's orbit on 0.0 January 2010 and is from Table 7 of the reference. Note that the reference gives formulas on page 103 for calculating \epsilon_g, \bar \omega_g, and e on a given date - this will increase the accuracy of the calculation but we don't need it now.)  
+1.6 Find \lambda_{dot} = N + E_c + \epsilon_g.  If the result is more than 360 degrees then subtract 360.  This gives the sun's geocentric ecliptic longitude.  (Whatever that means.)  
+1.7 Calculate right ascension \alpha_{dot} and declination \delta_{dot} (using \beta_{dot) = 0)     
+1.7.1  \delta_{dot} =\arcsin{ \sin{\epsilon_g} * \sin{\lambda_{dot} } }  
+1.7.2  y = \sin{\lambda_{dot}} * \cos{\epsilon_g}  
+1.7.3  x = \cos{\lambda_{dot}}  
  
 
-Table 1: Ordinary Year
-Jan 0
-Feb 31
-Mar 59
-Apr 90
-May 120
-Jun 151
-Jul 181
-Aug 212
-Sep 243
-Oct 273
-Nov 304
-Dec 334
 
-Table 2: Leap Year
-Jan 0
-Feb 31
-Mar 59+1
-Apr 90+1
-May 120+1
-Jun 151+1
-Jul 181+1
-Aug 212+1
-Sep 243+1
-Oct 273+1
-Nov 304+1
-Dec 334+1
+
+Table 1: Ordinary Year   
+Jan 0  
+Feb 31  
+Mar 59  
+Apr 90  
+May 120   
+Jun 151  
+Jul 181  
+Aug 212  
+Sep 243  
+Oct 273  
+Nov 304  
+Dec 334  
+  
+Table 2: Leap Year  
+Jan 0  
+Feb 31  
+Mar 59+1  
+Apr 90+1  
+May 120+1  
+Jun 151+1  
+Jul 181+1  
+Aug 212+1  
+Sep 243+1  
+Oct 273+1  
+Nov 304+1  
+Dec 334+1  
