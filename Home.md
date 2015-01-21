@@ -31,7 +31,10 @@ Subroutine 1 (determine \alpha_{dot}, \delta_{dot} )
 1.7.7 Convert \delta_{dot} to degrees and minutes and seconds from degrees and decimal degrees (p.39 for algorithm) [NOTE: I think 1.7.6 and 1.7.7 aren't necessary since next subroutine uses the other format for their values.]
 
 SubRoutine 2 (start on p. 69)
-<UNFINISHED>
+2.1 Using \phi = Lattitude, \cos{H} = - (sin{\nu} + \sin{\phi} * \sin{\delta}) / (\cos{\phi} * \cos{\delta})
+2.11 If \cos{H} < -1 |or| \cos{H} > 1, Return ERROR (Note: We'll have to deal with this error in a way that makes sense for our graphic - this means the sun never crosses the horizon that day)
+2.2 H = \arccos{\cos{H}}
+
 
 
 Table 1: Ordinary Year   
