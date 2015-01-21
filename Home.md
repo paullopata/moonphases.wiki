@@ -6,12 +6,12 @@ These calculations come from *Practical Astronomy with your Calculator or Spread
 
 Routine (p. 112):   
 1. Calculate Sun's position at midday with output equatorial coordinates \alpha_{dot} and \delta_{dot} (Note that in this coordinate system the sun is at \beta_{dot}=0.  The \alpha_{\dot} is referred to as right ascension and \delta_{dot} is referred to as declination.)     
-2. Calculate the corresponding rising and setting times in Universal Time (at Greenwich, England and at the date of Greenwich).  Output UniversalTime_{rising} and UniversalTime_{setting}  
-3. Convert universal time to local civil time with outputs LocalCivilTime_{rise} and LocalCivilTime_{set}  
+2. Calculate the corresponding rising and setting times in Universal Time.
+3. Convert Universal Time to LocalCivilTime_{rise} and LocalCivilTime_{set}  
 
-Define: Lattitude (between 0 and 2\Pi radians)  
+Define: Latitude (between 0 and 2\Pi radians)  
 Define: Longitude  (between 0 and 1/2 * \Pi radians)  
-Define: Local date (note that this may be different from date at Greenwich England)   
+Define: Local date: Date_year, Date_month, Date_day (note that this may be different from date at Greenwich England)   
 
 Subroutine 1 (determine \alpha_{dot}, \delta_{dot} )  
 1.0 Convert local date into Greenwich date  
@@ -32,9 +32,31 @@ Subroutine 1 (determine \alpha_{dot}, \delta_{dot} )
 
 SubRoutine 2 (start on p. 69)
 2.1 Using \phi = Lattitude, \cos{H} = - (sin{\nu} + \sin{\phi} * \sin{\delta}) / (\cos{\phi} * \cos{\delta})
-2.11 If \cos{H} < -1 |or| \cos{H} > 1, Return ERROR (Note: We'll have to deal with this error in a way that makes sense for our graphic - this means the sun never crosses the horizon that day)
-2.2 H = \arccos{\cos{H}}
+2.2 If \cos{H} < -1 |or| \cos{H} > 1, Return ERROR (Note: We'll have to deal with this error in a way that makes sense for our graphic - this means the sun never crosses the horizon that day)
+2.3 H = \arccos{\cos{H}}.
+2.4 Find Local Sidereal Time of rising, LST_r = \alpha_{dot}  - H mod 24 (in case it falls out of the range of 0 to 24 hours)
+2.5 Find Local Sidereal Time of setting, LST_s = \alpha_{dot}  + H mod 24 (in case it falls out of the range of 0 to 24 hours)
+2.6 Find the azimuth (coordinate) for rising, A_r = \arccos{ (sin{\delta} + \sin{\nu} * \sin{\phi}) / (\cos{\nu} * \cos{\phi}) } and restore the range of 0 to 360 (?)
+2.7 Find azimuth for setting, A_z = 360 - A_r.  (Does this break down for sun since we're moving with respect to it?)
+2.8 Convert Local Sidereal Time , LST, to Greenwich Sidereal Time using GST = LST - ( Longitude / 15 ).
+2.9 Convert  GST to Universal Time (greenwich time in a regular clock) //UNFINISHED, page 25.  Needs Julian Date subroutine.
+2.9 Convert Universal times to local times // UNFINISHED
 
+
+Subroutine[JulianDayFromCalendarDate] //Note that INT means to take the integer part of a number
+Input:
+  Int CalendarDate_year
+  Int CalendarDate_month
+  Int CalendarDate_day
+Output:
+  Int JulianDay
+1. Set y= CalendarDate_year
+2. Set m = CalendarDate_month
+3. Set d = CalendarDate_day
+4. If m= 1 or 2, set y' = y-1 and m' = m+12
+  else y'=y, m' = m
+5. If date is later than 15 October 1582, A = INT{y' / 100}, B = 2 - A + INT{A/4}
+  else B = 0 //NOTE: This one doesn't make much sense - I'll have to work out details.  Stopped on page 9. 
 
 
 Table 1: Ordinary Year   
