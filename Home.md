@@ -12,6 +12,7 @@ Routine (p. 112):
 Define: Latitude (between 0 and 2\Pi radians)  
 Define: Longitude  (between 0 and 1/2 * \Pi radians)  
 Define: Local date: Date_year, Date_month, Date_day (note that this may be different from date at Greenwich England)   
+Define: Local Timezone Offset (can be determined from Latitude & Longitude, but for now we'll take it as an input)
 
 Subroutine 1 (determine \alpha_{dot}, \delta_{dot} )  
 1.0 Convert local date into Greenwich date  
@@ -39,24 +40,43 @@ SubRoutine 2 (start on p. 69)
 2.6 Find the azimuth (coordinate) for rising, A_r = \arccos{ (sin{\delta} + \sin{\nu} * \sin{\phi}) / (\cos{\nu} * \cos{\phi}) } and restore the range of 0 to 360 (?)
 2.7 Find azimuth for setting, A_z = 360 - A_r.  (Does this break down for sun since we're moving with respect to it?)
 2.8 Convert Local Sidereal Time , LST, to Greenwich Sidereal Time using GST = LST - ( Longitude / 15 ).
-2.9 Convert  GST to Universal Time (greenwich time in a regular clock) //UNFINISHED, page 25.  Needs Julian Date subroutine.
+2.9 Find Greenwich calendar date from local date/time (incomplete)
+2.10 
 2.9 Convert Universal times to local times // UNFINISHED
 
 
 Subroutine[JulianDayFromCalendarDate] //Note that INT means to take the integer part of a number
 Input:
-  Int CalendarDate_year
-  Int CalendarDate_month
-  Int CalendarDate_day
+  Int GreenwichCalendarDate_year
+  Int GreenwichCalendarDate_month
+  Int GreenwichCalendarDate_day
 Output:
   Int JulianDay
-1. Set y= CalendarDate_year
-2. Set m = CalendarDate_month
-3. Set d = CalendarDate_day
+1. Set y= GreenwichCalendarDate_year
+2. Set m = GreenwichCalendarDate_month
+3. Set d = GreenwichCalendarDate_day
 4. If m= 1 or 2, set y' = y-1 and m' = m+12
   else y'=y, m' = m
-5. If date is later than 15 October 1582, A = INT{y' / 100}, B = 2 - A + INT{A/4}
-  else B = 0 //NOTE: This one doesn't make much sense - I'll have to work out details.  Stopped on page 9. 
+5. If(y>1582 OR (y=1582 AND m>10) OR (y=1582 AND m=10 AND m>=15), B = 2 - INT(y'/100)+ INT( INT(y'/100) / 4)
+  else B=0)
+6. IF( y' < 0, C = INT(365.25 * y' - 0.75), else C = INT(365.25 * y')
+7. D = INT( 30.6001*(m'+1) )
+8. JulianDay  = B + C + D + d + 1720994.5
+end Subroutine
+ 
+Subroutine[GreenwhichDatefromLocalDateAndTime]
+Input:
+  Int LocalCalendarDate_year
+  Int LocalCalendarDate_month
+  Int LocalCalendarDate_day
+  Int LocalTimeOffset
+  Int LocalHour
+
+Output:
+  Int Input:
+  Int GreenwichCalendarDate_year
+  Int GreenwichCalendarDate_month
+  Int GreenwichCalendarDate_day
 
 
 Table 1: Ordinary Year   
