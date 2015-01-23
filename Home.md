@@ -70,14 +70,16 @@ Input:
   Int LocalCalendarDate_month
   Int LocalCalendarDate_day
   Int LocalTimeOffset
-  Int LocalHour
+  Int LocalHour (within range of 0 <= LocalHour < 24)
+  Int LocalMinute (within range of 0 - 59)
+  Int DaylightSavings  (1 for Daylight Savings time, 0 for standard time)
 
 Output:
-  Int Input:
   Int GreenwichCalendarDate_year
   Int GreenwichCalendarDate_month
   Int GreenwichCalendarDate_day
 
+1. Convert local civil time to zone time by removing daylight savings time corrections ZoneTime=L  //stopped on page 19
 
 Table 1: Ordinary Year   
 Jan 0  
