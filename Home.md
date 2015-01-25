@@ -69,17 +69,57 @@ Input:
   Int LocalCalendarDate_year
   Int LocalCalendarDate_month
   Int LocalCalendarDate_day
-  Int LocalTimeOffset
-  Int LocalHour (within range of 0 <= LocalHour < 24)
-  Int LocalMinute (within range of 0 - 59)
-  Int DaylightSavings  (1 for Daylight Savings time, 0 for standard time)
+  Int LocalTimeOffset //timezone information - range from -12 to +11
+  Int LocalHour //(within range of 0 <= LocalHour < 24)
+  Int LocalMinute //(within range of 0 - 59)
+  Int DaylightSavings  //(1 for Daylight Savings time, 0 for standard time)
 
 Output:
   Int GreenwichCalendarDate_year
   Int GreenwichCalendarDate_month
   Int GreenwichCalendarDate_day
 
-1. Convert local civil time to zone time by removing daylight savings time corrections ZoneTime=L  //stopped on page 19
+1. LocalTime = LocalHour+LocalMinut/60 //Change to decimal time
+2. ZoneTime = LocalTime - DaylightSavings
+3. UT = [ ZoneTime - LocalTimeOffset ] Mod 24 // Subtract time zone offset to get UT (Greenwich time)
+4. If ( UT = ZoneTime - LocalTimeOffset, GreenwichCalendarDate 
+
+Subroutine[DayOfYear]
+Input:
+  Int LocalCalendarDate_year
+  Int LocalCalendarDate_month
+  Int LocalCalendarDate_day
+Output:
+  Int DayOfYear
+
+If( LocalCalendarDate_year
+
+M = LocalCalendarDate_month
+D = LocalCalendarDate_day
+Y = LocalCalendarDate_year
+
+
+If ( Y/400 - Int(Y/400) = 0, Leap=1, 
+Else( 
+  If (Y/4 - Int (Y/4) = 0 AND (NOT (Y/100 - Int(Y/4) = 0 )), Leap = 1,
+  Else (Leap = 0)
+)  
+
+If(M = 1, DayOfYear = D)
+If(M = 2, DayOfYear = 31+D)
+If(M = 3, DayOfYear = 59+D+Leap)
+If(M = 4, DayOfYear = 90+D+Leap)  
+If(M = 5, DayOfYear = 120+D+Leap)  
+If(M = 6, DayOfYear = 151+D+Leap)  
+If(M = 7, DayOfYear = 181+D+Leap)  
+If(M = 8, DayOfYear = 212+D+Leap)  
+If(M = 9, DayOfYear = 243+D+Leap)  
+If(M = 10, DayOfYear = 273+D+Leap)  
+If(M = 11, DayOfYear = 304+D+Leap)  
+If(M = 12, DayOfYear = 334+D+Leap)
+Return DayOfYear
+end Subroutine
+ 
 
 Table 1: Ordinary Year   
 Jan 0  
