@@ -47,14 +47,14 @@ SubRoutine 2 (start on p. 69)
 
 Subroutine[JulianDayFromCalendarDate] //Note that INT means to take the integer part of a number
 Input:
-  Int GreenwichCalendarDate_year
-  Int GreenwichCalendarDate_month
-  Int GreenwichCalendarDate_day
+  Int GreenwichCalendarDate_year  
+  Int GreenwichCalendarDate_month  
+  Int GreenwichCalendarDate_day   
 Output:
-  Int JulianDay
-1. Set y= GreenwichCalendarDate_year
-2. Set m = GreenwichCalendarDate_month
-3. Set d = GreenwichCalendarDate_day
+  Int JulianDay  
+1. Set y= GreenwichCalendarDate_year  
+2. Set m = GreenwichCalendarDate_month  
+3. Set d = GreenwichCalendarDate_day  
 4. If m= 1 or 2, set y' = y-1 and m' = m+12
   else y'=y, m' = m
 5. If(y>1582 OR (y=1582 AND m>10) OR (y=1582 AND m=10 AND m>=15), B = 2 - INT(y'/100)+ INT( INT(y'/100) / 4)
