@@ -45,24 +45,24 @@ SubRoutine 2 (start on p. 69)
 2.9 Convert Universal times to local times // UNFINISHED
 
 
-Subroutine[JulianDayFromCalendarDate] //Note that INT means to take the integer part of a number
-Input:
-  Int GreenwichCalendarDate_year  
-  Int GreenwichCalendarDate_month  
-  Int GreenwichCalendarDate_day   
-Output:
-  Int JulianDay  
-1. Set y= GreenwichCalendarDate_year  
-2. Set m = GreenwichCalendarDate_month  
-3. Set d = GreenwichCalendarDate_day  
-4. If m= 1 or 2, set y' = y-1 and m' = m+12
-  else y'=y, m' = m
+Subroutine[JulianDayFromCalendarDate] //Note that INT means to take the integer part of a number  
+Input:  
+  Int GreenwichCalendarDate_year    
+  Int GreenwichCalendarDate_month    
+  Int GreenwichCalendarDate_day     
+Output:  
+  Int JulianDay    
+1. Set y= GreenwichCalendarDate_year    
+2. Set m = GreenwichCalendarDate_month    
+3. Set d = GreenwichCalendarDate_day    
+4. If m= 1 or 2, set y' = y-1 and m' = m+12  
+  else y'=y, m' = m  
 5. If(y>1582 OR (y=1582 AND m>10) OR (y=1582 AND m=10 AND m>=15), B = 2 - INT(y'/100)+ INT( INT(y'/100) / 4)
-  else B=0)
-6. IF( y' < 0, C = INT(365.25 * y' - 0.75), else C = INT(365.25 * y')
-7. D = INT( 30.6001*(m'+1) )
-8. JulianDay  = B + C + D + d + 1720994.5
-end Subroutine
+  else B=0)  
+6. IF( y' < 0, C = INT(365.25 * y' - 0.75), else C = INT(365.25 * y')  
+7. D = INT( 30.6001*(m'+1) )  
+8. JulianDay  = B + C + D + d + 1720994.5  
+end Subroutine  
  
 Subroutine[GreenwhichDatefromLocalDateAndTime]
 Input:
