@@ -10,3 +10,7 @@ Some things have been slowing me down.  Not having used java before took a bit t
 
 Play around with this if you like.  You can change the braid words and see what happens.  
 
+13 November, 1:30 AM DC Time:
+Update.  I've got the major pieces of the code ported over.  Seems to work well.  Don't have the Jones polynomial yet, because of the abstract algebra.  The two arrays, loopCountArray and aCountArray have all we need to calculate the Jones polynomial.  Now I've gotta figure out how to determine the coefficients and powers of the polynomial without using symbols.  Hmm....
+I'm happy with what I've got so far.  I haven't tested the hell out of it, but since my simple cases work out, and I based it on working code, I'm assuming it works.  Big test will be when we compare our calculated values of the Jones polynomial with known values of the same knot.  Then we can run the hell out of it.
+I gotta get some sleep.  
